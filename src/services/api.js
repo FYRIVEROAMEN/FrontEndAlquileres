@@ -1,11 +1,13 @@
 import axios from 'axios';
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'https://backendalquilerespython.onrender.com';
+
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000',
+  baseURL: API_BASE_URL,
 });
 
 // Reservas
-
 export const getReservas = () => api.get('/reservas').then((res) => res.data);
 export const createReserva = (data) => api.post('/reservas', data).then((res) => res.data);
 export const updatePagoReserva = (id, data) =>
