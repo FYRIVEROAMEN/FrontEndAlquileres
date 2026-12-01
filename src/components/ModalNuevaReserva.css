@@ -1,3 +1,8 @@
+.modal-backdrop,
+.modal-backdrop * {
+  box-sizing: border-box;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -5,15 +10,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 12px;
   z-index: 60;
+  overflow-y: auto;
 }
 
 .modal-card {
   width: 100%;
   max-width: 480px;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  overflow-x: hidden;
   background: #ffffff;
   border-radius: var(--radius-lg);
   padding: 18px;
@@ -24,15 +31,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
-.modal-header h2 {
+.modal-header h2,
+.modal-header h3 {
+  margin: 0;
   font-size: 1.1rem;
   color: var(--primary-navy);
 }
 
-.modal-close {
+.modal-close,
+.modal-close-btn {
   background: #f2f5f8;
   border: none;
   border-radius: 50%;
@@ -40,12 +51,15 @@
   height: 32px;
   cursor: pointer;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .modal-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .modal-form label {
@@ -55,10 +69,14 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-main);
+  min-width: 0;
 }
 
 .modal-form input,
 .modal-form select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 9px 11px;
   border-radius: 10px;
   border: 1px solid #cbd7e3;
@@ -67,18 +85,23 @@
 
 .form-row-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  width: 100%;
+  min-width: 0;
 }
 
-.resumen-calculo {
+.resumen-calculo,
+.modal-resumen-box {
   background: var(--bg-sand-soft);
   border: 1px solid #eedcb9;
   border-radius: var(--radius-md);
   padding: 10px 14px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   color: var(--primary-navy);
   font-size: 0.92rem;
 }
@@ -117,4 +140,14 @@
   padding: 9px 18px;
   font-weight: 700;
   cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .modal-card {
+    padding: 14px;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
 }
